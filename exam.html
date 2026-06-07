@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="author" content="unite alpha">
@@ -9,25 +8,41 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CCNA: Exam Simulation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/exam.css">
 </head>
-
 <body>
     <div id="overlay-outer">
         <div id="overlay-inner">
+            <div class="result-eyebrow">Simulation Result</div>
             <div id="resultDiv">Result: <span id="result"></span></div>
             <div id="scoreDiv">Your score: <span id="score"></span></div>
             <div id="result-text"></div>
-            <a id="back-div" href="index.html"><img id="back-btn" src="./Icons/back.png"></a>
+            <a id="back-div" href="index.html">Back to Home</a>
         </div>
     </div>
+
     <section id="blur-here">
-        <div id="fontBtns">
-            <label for="plusBtn">Font Size: </label>
-            <input type="button" id="plusBtn" class="fontBtn" value="+">
-            <input type="button" id="minusBtn" class="fontBtn" value="-">
-        </div>
+        <header class="page-header">
+            <div class="brand-block">
+                <a class="back-link" href="./index.html">Back</a>
+                <div class="eyebrow">Timed Assessment</div>
+                <h1>CCNA 200-301: Exam Simulation</h1>
+                <p class="subtitle">Timed questions, score tracking, and final pass or fail result.</p>
+            </div>
+
+            <div class="header-tools">
+                <div id="fontBtns" class="tool-group">
+                    <span class="tool-label">Font</span>
+                    <input type="button" id="plusBtn" class="fontBtn" value="+">
+                    <input type="button" id="minusBtn" class="fontBtn" value="-">
+                </div>
+                <div class="theme-toggle" onclick="toggler()">
+                    <a href="#"><img id="modeicon" src="./Icons/day.png" alt="Toggle theme"></a>
+                </div>
+            </div>
+        </header>
+
         <div id="exam-infos">
             <div class="timer-group">
                 <div class="timer second">
@@ -40,24 +55,26 @@
                 </div>
             </div>
         </div>
-        <div style="position: absolute; top: 0; left: 0; padding: 10px;" onclick="toggler()">
-            <a href="#"><img id="modeicon" style="width: 60%;filter: invert(1);" src="./Icons/day.png"></a>
-        </div>
 
-        <h1>CCNA 200-301: Exam Simulation</h1>
         <main>
-            <div id="questiondiv">
+            <section id="questiondiv">
+                <div class="panel-header">
+                    <span class="panel-kicker">Exam Mode</span>
+                    <div class="panel-actions">
+                        <a class="panel-back" href="./index.html">Return Home</a>
+                    </div>
+                </div>
                 <div id="question">Please select a module you want to study</div>
                 <div id="answers"></div>
                 <div id="buttons">
                     <input type="button" class="btns" id="nextBtn" value="Next">
                 </div>
-            </div>
+            </section>
             <div id="numq"></div>
         </main>
     </section>
+
     <script src="./scripts/questions.js"></script>
     <script src="./scripts/exam.js"></script>
 </body>
-
 </html>

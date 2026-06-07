@@ -1,222 +1,424 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="author" content="unite alpha">
     <meta name="description" content="CCNA 200-301 Practice Exam">
     <meta name="keywords" content="cisco, CCNA, EXAM, MOCK, questions, practice, answers, 200-301">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCNA: Pactice</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/index.css">
+    <title>CCNA: Practice</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-secondary-container": "#616363",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-container": "#848484",
+                        "tertiary-container": "#1b1c1c",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#1b1b1b",
+                        "on-primary": "#ffffff",
+                        "outline": "#7e7576",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#c6c6c6",
+                        "secondary-fixed": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "tertiary-fixed": "#e3e2e2",
+                        "secondary": "#5d5f5f",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container-low": "#f3f3f3",
+                        "tertiary": "#000000",
+                        "primary": "#000000",
+                        "on-surface": "#1a1c1c",
+                        "outline-variant": "#cfc4c5",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "background": "#f9f9f9",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "surface-container": "#eeeeee",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#dfe0e0",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-primary-fixed-variant": "#474747",
+                        "on-surface-variant": "#4c4546",
+                        "on-tertiary-container": "#848484"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        xs: "4px",
+                        "margin-mobile": "16px",
+                        xl: "80px",
+                        "margin-desktop": "64px",
+                        base: "8px",
+                        lg: "48px",
+                        md: "24px",
+                        sm: "12px",
+                        gutter: "24px"
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        caption: ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["20px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "headline-xl": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-md": ["14px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        caption: ["12px", { lineHeight: "1.4", fontWeight: "400" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: "Inter", sans-serif;
+        }
+
+        .selected {
+            background-color: #000000 !important;
+            color: #ffffff !important;
+            border-color: #000000 !important;
+        }
+
+        .time-in,
+        .question-in {
+            transition: all 0.1s ease;
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            border-radius: 0;
+            background-color: #ffffff;
+            border-color: #000000;
+            color: #000000;
+        }
+
+        input[type="checkbox"]:focus {
+            outline: none;
+        }
+
+        #back-div {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 100;
+        }
+    </style>
 </head>
-
-<body>
-    <main>
-        <div id="title">
-            <h1>CCNA: Practice</h1>
+<body class="min-h-screen flex flex-col items-center selection:bg-black/10">
+    <main class="w-full max-w-4xl px-6 py-12 flex-1">
+        <div class="text-center mb-16" id="title">
+            <div class="inline-flex items-center gap-2 px-3 py-1 border border-black mb-6">
+                <span class="w-1.5 h-1.5 bg-black"></span>
+                <span class="text-[10px] font-bold tracking-[0.2em] uppercase">Zenith Prep System</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-black tracking-tight uppercase">CCNA Practice</h1>
+            <p class="text-black/60 mt-4 text-lg font-medium">Cisco Certified Network Associate 200-301</p>
         </div>
+
         <div id="container">
-            <div id="card-index">
-                <ul>
-                    <a href="./casual.html">
-                        <li>
-                            Casual Study
-                        </li>
-                    </a>
-                    <a href="#" onclick="changeState('simu')">
-                        <li>
-                            EXAM Simulation
-                        </li>
-                    </a>
-                    <a href="#" onclick="changeState('about')">
-                        <li>
-                            <p>About me</p>
-                        </li>
-                    </a>
-                </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-black border border-black" id="card-index">
+                <a class="bg-white p-10 flex flex-col group hover:bg-neutral-50 transition-colors" href="./casual.html">
+                    <div class="w-12 h-12 border border-black flex items-center justify-center mb-8 text-black group-hover:bg-black group-hover:text-white transition-all duration-200">
+                        <span class="material-symbols-outlined text-2xl">auto_stories</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight text-black">Casual Study</h3>
+                    <p class="text-black/70 flex-1 mb-8 leading-relaxed">Low-pressure learning through interactive questions. Perfect for reinforcing core concepts without time constraints.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="text-[11px] font-bold text-black tracking-[0.15em] uppercase border-b border-black/20 group-hover:border-black">Explore Modules</span>
+                        <span class="material-symbols-outlined text-black group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <a class="bg-white p-10 flex flex-col group hover:bg-neutral-50 transition-colors" href="#" onclick="changeState('simu')">
+                    <div class="w-12 h-12 border border-black flex items-center justify-center mb-8 text-black group-hover:bg-black group-hover:text-white transition-all duration-200">
+                        <span class="material-symbols-outlined text-2xl">timer</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 uppercase tracking-tight text-black">EXAM Simulation</h3>
+                    <p class="text-black/70 flex-1 mb-8 leading-relaxed">Full-length practice exams under timed conditions. Mimics the actual CCNA environment and constraints.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="text-[11px] font-bold text-black tracking-[0.15em] uppercase border-b border-black/20 group-hover:border-black">Start Session</span>
+                        <span class="material-symbols-outlined text-black group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <a class="md:col-span-2 bg-white p-6 flex items-center gap-4 group hover:bg-neutral-50 transition-colors border-t border-black" href="#" onclick="changeState('about')">
+                    <div class="w-8 h-8 border border-black/10 flex items-center justify-center text-black/40 group-hover:text-black group-hover:border-black transition-colors">
+                        <span class="material-symbols-outlined text-xl">info</span>
+                    </div>
+                    <p class="text-black/60 font-semibold text-sm uppercase tracking-wider">About this project and developer</p>
+                    <span class="material-symbols-outlined ml-auto text-black/20 group-hover:text-black">chevron_right</span>
+                </a>
             </div>
-            <div id="card-simulation">
-                <div id="card-select">
-                    <div class="titles">Time:</div>
-                    <div id="time-cont" class="btn-cont">
-                        <input type="button" value="30'" class="time-in" id="time-30">
-                        <input type="button" value="60'" class="time-in" id="time-60">
-                        <input type="button" value="90'" class="time-in" id="time-90">
-                        <input type="button" value="150'" class="time-in selected" id="time-150">
-                        <input type="button" value="Unlimited" class="time-in" id="time-unlimited">
+
+            <div class="bg-white border border-black p-10 hidden flex-col gap-10" id="card-simulation">
+                <div class="space-y-8" id="card-select">
+                    <div class="space-y-5">
+                        <div class="titles text-[10px] font-black text-black tracking-[0.2em] uppercase flex items-center gap-2">
+                            <span class="w-2 h-px bg-black"></span> Time Limit
+                        </div>
+                        <div class="btn-cont flex flex-wrap gap-2" id="time-cont">
+                            <input class="time-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="time-30" type="button" value="30'">
+                            <input class="time-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="time-60" type="button" value="60'">
+                            <input class="time-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="time-90" type="button" value="90'">
+                            <input class="time-in selected px-6 py-2 border border-black text-xs font-bold uppercase" id="time-150" type="button" value="150'">
+                            <input class="time-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="time-unlimited" type="button" value="Unlimited">
+                        </div>
                     </div>
-                    <div class="titles">Questions:</div>
-                    <div id="question-cont" class="btn-cont">
-                        <input type="button" value="30" class="question-in" id="question-30">
-                        <input type="button" value="60" class="question-in" id="question-60">
-                        <input type="button" value="100" class="question-in selected" id="question-100">
-                        <input type="button" value="200" class="question-in" id="question-200">
-                        <input type="button" value="All" class="question-in" id="question-all">
-                    </div>
-                </div>
-                <hr>
-                <div id="checkboxes">
-                    <div>
-                        <h3>Module 1</h3>
-                    </div>
-                    <div>
-                        <h3>Module 2</h3>
-                    </div>
-                    <div>
-                        <h3>Module 3</h3>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c1t3" class="checks" checked>
-                        <label>1-3</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m2c1t4" class="checks" checked>
-                        <label>1-4</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m3c1t2" class="checks" checked>
-                        <label>1-2</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c4t7" class="checks" checked>
-                        <label>4-7</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m2c5t6" class="checks" checked>
-                        <label>5-6</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m3c3t5" class="checks" checked>
-                        <label>3-5</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c8t10" class="checks" checked>
-                        <label>8-10</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m2c7t9" class="checks" checked>
-                        <label>7-9</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m3c6t8" class="checks" checked>
-                        <label>6-8</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c11t13" class="checks" checked>
-                        <label>11-13</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m2c10t13" class="checks" checked>
-                        <label>10-13</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m3c9t12" class="checks" checked>
-                        <label>9-12</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c14t15" class="checks" checked>
-                        <label>14-15</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m2c14t16" class="checks" checked>
-                        <label>14-16</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m3c13t14" class="checks" checked>
-                        <label>13-14</label>
-                    </div>
-                    <div class="subbox">
-                        <input type="checkbox" id="m1c16t17" class="checks" checked>
-                        <label>16-17</label>
+
+                    <div class="space-y-5">
+                        <div class="titles text-[10px] font-black text-black tracking-[0.2em] uppercase flex items-center gap-2">
+                            <span class="w-2 h-px bg-black"></span> Questions
+                        </div>
+                        <div class="btn-cont flex flex-wrap gap-2" id="question-cont">
+                            <input class="question-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="question-30" type="button" value="30">
+                            <input class="question-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="question-60" type="button" value="60">
+                            <input class="question-in selected px-6 py-2 border border-black text-xs font-bold uppercase" id="question-100" type="button" value="100">
+                            <input class="question-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="question-200" type="button" value="200">
+                            <input class="question-in px-6 py-2 border border-black text-xs font-bold uppercase hover:bg-black hover:text-white transition-colors" id="question-all" type="button" value="All">
+                        </div>
                     </div>
                 </div>
 
-                <a id="start-game" href="#" onclick="startExam()">Start Exam</a>
+                <hr class="border-black/10">
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-6" id="checkboxes">
+                    <div class="border-b border-black pb-2">
+                        <h3 class="text-[10px] font-black text-black uppercase tracking-widest">Module 1</h3>
+                    </div>
+                    <div class="border-b border-black pb-2 max-sm:hidden">
+                        <h3 class="text-[10px] font-black text-black uppercase tracking-widest">Module 2</h3>
+                    </div>
+                    <div class="border-b border-black pb-2 max-sm:hidden">
+                        <h3 class="text-[10px] font-black text-black uppercase tracking-widest">Module 3</h3>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c1t3" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c1t3">1-3</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m2c1t4" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m2c1t4">1-4</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m3c1t2" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m3c1t2">1-2</label>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c4t7" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c4t7">4-7</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m2c5t6" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m2c5t6">5-6</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m3c3t5" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m3c3t5">3-5</label>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c8t10" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c8t10">8-10</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m2c7t9" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m2c7t9">7-9</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m3c6t8" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m3c6t8">6-8</label>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c11t13" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c11t13">11-13</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m2c10t13" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m2c10t13">10-13</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m3c9t12" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m3c9t12">9-12</label>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c14t15" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c14t15">14-15</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m2c14t16" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m2c14t16">14-16</label>
+                    </div>
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m3c13t14" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m3c13t14">13-14</label>
+                    </div>
+
+                    <div class="subbox flex items-center gap-3">
+                        <input checked class="checks border-black focus:ring-black" id="m1c16t17" type="checkbox">
+                        <label class="text-xs font-bold text-black uppercase" for="m1c16t17">16-17</label>
+                    </div>
+                </div>
+
+                <a class="mt-4 bg-black text-white text-center font-bold py-5 uppercase tracking-[0.1em] text-sm hover:bg-neutral-800 transition-colors active:scale-[0.99]" href="#" id="start-game" onclick="startExam()">Start Exam Simulation</a>
             </div>
-            <div id="card-about">
-                <h2>CCNA: Practice</h2>
-                <hr>
-                <p>To help me with my CCNA 200-301 studies, I created this web-application. It was created with using native HTML/CSS/JS. It includes most of the questions from the CCNA module exams. My goal was to create a clean and fast interface, with
-                    the option to combine different module, randomized questions and instant feedback.</p>
-                <hr>
-                <h3>Created by: unite alpha</h3>
-                <div id="socials">
-                    <a href="https://github.com/unitealfa" target="_blank"><img src="./Icons/github.png" class="icons" alt="GitHub Icon"></a>
+
+            <div class="bg-white border border-black p-10 hidden" id="card-about">
+                <h2 class="text-2xl font-bold text-black mb-8 uppercase tracking-tight">About the Project</h2>
+                <div class="space-y-6 text-black/80 leading-relaxed text-base">
+                    <p>To help me with my CCNA 200-301 studies, I created this web-application. It was created using native HTML/CSS/JS, focusing on speed and efficiency.</p>
+                    <p>It includes most of the questions from the CCNA module exams. My goal was to create a clean and fast interface, with the option to combine different modules, randomized questions and instant feedback.</p>
+                </div>
+                <hr class="my-10 border-black/10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-[10px] font-black text-black uppercase tracking-widest mb-1">Developer</h3>
+                        <p class="text-black font-bold uppercase text-sm">unite alpha</p>
+                    </div>
+                    <div id="socials">
+                        <a class="w-10 h-10 border border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors" href="https://github.com/unitealfa" target="_blank">
+                            <span class="material-symbols-outlined text-lg">link</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
-    <a id="back-div" href="#" onclick="changeState('main')"><img id="back-btn" src="./Icons/back.png"></a>
-    <div id="contacts">
-        <h4 style="padding-bottom: 10px;">Created by: unite alpha </h4>
-        <div id="icons-social">
-            <a href="https://github.com/unitealfa" target="_blank" class="icons"><img src="./Icons/github.png" class="icons" alt="GitHub Icon"></a>
+
+    <a href="#" id="back-div" onclick="changeState('main')">
+        <div class="w-12 h-12 bg-white border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all" id="back-btn">
+            <span class="material-symbols-outlined">arrow_back</span>
         </div>
-    </div>
+    </a>
+
+    <footer class="w-full max-w-4xl px-6 py-12 flex flex-col items-center gap-6" id="contacts">
+        <div class="flex gap-10 opacity-30 mb-2">
+            <span class="text-[10px] font-black text-black tracking-[0.25em]">CISCO</span>
+            <span class="text-[10px] font-black text-black tracking-[0.25em]">NETWORKING</span>
+            <span class="text-[10px] font-black text-black tracking-[0.25em]">LABS</span>
+        </div>
+        <div class="flex flex-col items-center gap-2">
+            <h4 class="text-[10px] font-bold text-black/50 uppercase tracking-widest">Created by unite alpha</h4>
+            <div class="flex gap-4" id="icons-social">
+                <a class="opacity-40 hover:opacity-100 transition-opacity" href="https://github.com/unitealfa" target="_blank">
+                    <span class="material-symbols-outlined text-base">code</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        changeState('main')
+        changeState("main");
 
         function startExam() {
-            let timeQuestions = document.querySelectorAll(".selected")
-            let storedData = {}
-            storedData.time = timeQuestions[0].value
-            storedData.questions = timeQuestions[1].value
-            let checkboxesCollection = document.querySelectorAll(".checks")
-            let selectedExams = []
+            const timeQuestions = document.querySelectorAll(".selected");
+            const storedData = {};
+            storedData.time = timeQuestions[0].value;
+            storedData.questions = timeQuestions[1].value;
+            const checkboxesCollection = document.querySelectorAll(".checks");
+            const selectedExams = [];
+
             for (let i = 0; i < checkboxesCollection.length; i++) {
                 if (checkboxesCollection[i].checked) {
-                    selectedExams.push(checkboxesCollection[i].id)
+                    selectedExams.push(checkboxesCollection[i].id);
                 }
             }
-            storedData.selectedExams = selectedExams
-            localStorage.setItem('exam', JSON.stringify(storedData));
+
+            storedData.selectedExams = selectedExams;
+            localStorage.setItem("exam", JSON.stringify(storedData));
             window.location.href = "./exam.html";
         }
 
-
         function changeState(state) {
+            const cardIndex = document.getElementById("card-index");
+            const cardSimulation = document.getElementById("card-simulation");
+            const cardAbout = document.getElementById("card-about");
+            const backBtn = document.getElementById("back-btn");
+
             if (state === "main") {
-                document.getElementById("card-index").style.display = "block"
-                document.getElementById("card-simulation").style.display = "none"
-                document.getElementById("card-about").style.display = "none"
-                document.getElementById("back-btn").style.display = "none"
+                cardIndex.style.display = "grid";
+                cardSimulation.style.display = "none";
+                cardAbout.style.display = "none";
+                backBtn.style.display = "none";
             } else if (state === "simu") {
-                document.getElementById("card-index").style.display = "none"
-                document.getElementById("card-simulation").style.display = "grid"
-                document.getElementById("card-about").style.display = "none"
-                document.getElementById("back-btn").style.display = "block"
+                cardIndex.style.display = "none";
+                cardSimulation.style.display = "flex";
+                cardAbout.style.display = "none";
+                backBtn.style.display = "flex";
             } else if (state === "about") {
-                document.getElementById("card-index").style.display = "none"
-                document.getElementById("card-simulation").style.display = "none"
-                document.getElementById("card-about").style.display = "block"
-                document.getElementById("back-btn").style.display = "block"
+                cardIndex.style.display = "none";
+                cardSimulation.style.display = "none";
+                cardAbout.style.display = "block";
+                backBtn.style.display = "flex";
             }
         }
 
-        const allTimeInputs = document.querySelectorAll(".time-in")
-        const allQuestionInputs = document.querySelectorAll(".question-in")
+        const allTimeInputs = document.querySelectorAll(".time-in");
+        const allQuestionInputs = document.querySelectorAll(".question-in");
+
         for (let i = 0; i < allTimeInputs.length; i++) {
             allTimeInputs[i].addEventListener("click", () => {
-                resetSelected(allTimeInputs)
-                allTimeInputs[i].classList.add("selected")
+                resetSelected(allTimeInputs);
+                allTimeInputs[i].classList.add("selected");
             });
         }
+
         for (let i = 0; i < allQuestionInputs.length; i++) {
             allQuestionInputs[i].addEventListener("click", () => {
-                resetSelected(allQuestionInputs)
-                allQuestionInputs[i].classList.add("selected")
+                resetSelected(allQuestionInputs);
+                allQuestionInputs[i].classList.add("selected");
             });
         }
 
         function resetSelected(list) {
             for (let i = 0; i < list.length; i++) {
-                list[i].classList.remove("selected")
+                list[i].classList.remove("selected");
             }
         }
     </script>
 </body>
-
 </html>

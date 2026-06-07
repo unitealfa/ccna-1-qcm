@@ -71,11 +71,24 @@ function displayAnswers(currentQuestion) {
         answerElementInput.setAttribute('name', 'answers');
         answerElementInput.setAttribute('class', 'answers-collection');
         answerElementInput.setAttribute('id', `${i}`);
+        answerElementDiv.classList.add('answer-option')
         if (currentQuestion.correct.includes(i)) {
             answerElementDiv.setAttribute('class', 'correntAnswer');
+            answerElementDiv.classList.add('answer-option')
         }
         answerElementLabel.setAttribute('for', `${i}`);
         answerElementLabel.innerText = currentQuestion.answers[i]
+        answerElementDiv.addEventListener('click', (event) => {
+            if (event.target.tagName === 'INPUT' || event.target.tagName === 'LABEL') {
+                return
+            }
+
+            if (typeOfQuestion === 'radio') {
+                answerElementInput.checked = true
+            } else {
+                answerElementInput.checked = !answerElementInput.checked
+            }
+        })
         answersArea.appendChild(answerElementDiv)
         answerElementDiv.appendChild(answerElementInput)
         answerElementDiv.appendChild(answerElementLabel)
